@@ -161,13 +161,13 @@ MATRIX = [
 
   {
     name: "cppgm",
-    command: ["madc"],
+    command: ["cppgm"],
     flags: %w[-O0 -O1 -O2 -O3],
     backend: 'GM',
   },
 
   {
-    name: "fcc",
+    name: "fastcc",
     command: ["fcc"],
     flags: %w[-O0 -O1 -O2 -O3],
     backend: 'Cranelift',

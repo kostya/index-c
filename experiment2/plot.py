@@ -5,34 +5,38 @@ from matplotlib.lines import Line2D
 markdown = """
 | Compiler | Backend | Flags | Compile (s) | Run (s) | Status |
 |----------|---------|-------|-------------|---------|--------|
-| gcc | - | -O0 | 0.7507 | 132.7446 | OK |
-| gcc | - | -O1 | 1.8708 | 57.3448 | OK |
-| gcc | - | -O2 | 3.6382 | 52.1492 | OK |
-| gcc | - | -O3 | 4.7649 | 50.5582 | OK |
-| clang | LLVM | -O0 | 0.3468 | 142.7883 | OK |
-| clang | LLVM | -O1 | 1.6639 | 54.0931 | OK |
-| clang | LLVM | -O2 | 2.0476 | 51.1437 | OK |
-| clang | LLVM | -O3 | 2.0862 | 51.3251 | OK |
-| zig-cc | LLVM | -O3 | 2.8599 | 53.9506 | OK |
-| tcc | - | (default) | 0.0207 | 147.9381 | OK |
-| cproc | QBE | (default) | 0.203 | 88.9362 | OK |
-| antcc | - | -O0 | 0.0702 | 131.1418 | OK |
-| antcc | - | -O3 | 0.0854 | 74.2476 | OK |
-| madc | MIR | -O0 | 0.5879 | 120.9439 | OK |
-| madc | MIR | -O1 | 0.6291 | 105.7785 | OK |
-| madc | MIR | -O2 | 0.7044 | 95.2722 | OK |
-| mucc | - | -O0 | 0.1734 | 223.8188 | OK |
-| cppgm | GM | -O0 | 0.592 | 121.0911 | OK |
-| cppgm | GM | -O1 | 0.6287 | 105.8937 | OK |
-| cppgm | GM | -O2 | 0.7068 | 95.2613 | OK |
-| cppgm | GM | -O3 | 0.7066 | 95.0949 | OK |
-| mycc | LLVM | (default) | 1.2636 | 60.8043 | OK |
-| mycc | LLVM | --final | 2.4311 | 51.9936 | OK |
-| mycc | C | (default) | 2.3307 | 57.0358 | OK |
-| mycc | C | --final | 3.0653 | 52.6486 | OK |
-| mycc | GM | (default) | 0.6971 | 57.4345 | OK |
-| mycc | GM | --final | 0.81 | 52.6276 | OK |
-| mycc | QBE | (default) | 0.6802 | 77.5978 | OK |
+| gcc | - | -O0 | 0.7485 | 132.9086 | OK |
+| gcc | - | -O1 | 1.885 | 57.3412 | OK |
+| gcc | - | -O2 | 3.645 | 51.9782 | OK |
+| gcc | - | -O3 | 4.7857 | 50.6437 | OK |
+| clang | LLVM | -O0 | 0.3449 | 143.0295 | OK |
+| clang | LLVM | -O1 | 1.701 | 54.4379 | OK |
+| clang | LLVM | -O2 | 2.0879 | 51.4072 | OK |
+| clang | LLVM | -O3 | 2.1349 | 51.0576 | OK |
+| zig-cc | LLVM | -O3 | 2.9943 | 53.6737 | OK |
+| tcc | - | (default) | 0.0209 | 146.8061 | OK |
+| cproc | QBE | (default) | 0.2048 | 89.5975 | OK |
+| antcc | - | -O0 | 0.0701 | 131.0213 | OK |
+| antcc | - | -O3 | 0.0848 | 73.4975 | OK |
+| madc | MIR | -O0 | 0.5909 | 119.7541 | OK |
+| madc | MIR | -O1 | 0.6279 | 104.2412 | OK |
+| madc | MIR | -O2 | 0.703 | 94.5111 | OK |
+| mucc | - | -O0 | 0.1735 | 223.4523 | OK |
+| cppgm | GM | -O0 | 0.1336 | 135.1679 | OK |
+| cppgm | GM | -O1 | 0.3033 | 56.9275 | OK |
+| cppgm | GM | -O2 | 0.3638 | 54.119 | OK |
+| cppgm | GM | -O3 | 0.4109 | 51.2729 | OK |
+| fastcc | Cranelift | -O0 | 0.1984 | 125.4074 | OK |
+| fastcc | Cranelift | -O1 | 1.5341 | 54.3319 | OK |
+| fastcc | Cranelift | -O2 | 1.813 | 53.7777 | OK |
+| fastcc | Cranelift | -O3 | 1.8516 | 52.3502 | OK |
+| mycc | LLVM | (default) | 1.2709 | 60.5925 | OK |
+| mycc | LLVM | --final | 2.5001 | 51.8024 | OK |
+| mycc | C | (default) | 2.3367 | 57.2675 | OK |
+| mycc | C | --final | 3.1101 | 52.6791 | OK |
+| mycc | GM | (default) | 0.6939 | 58.115 | OK |
+| mycc | GM | --final | 0.803 | 52.5518 | OK |
+| mycc | QBE | (default) | 0.6818 | 78.3071 | OK |
 """
 
 lines = markdown.strip().split('\n')
@@ -101,9 +105,9 @@ ax.set_yscale('log')
 ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f'{v:g}'))
 ax.yaxis.set_minor_formatter(mticker.NullFormatter())
 ax.yaxis.set_major_locator(mticker.FixedLocator([50, 60, 70, 80, 90, 100, 120, 140]))
-ax.set_ylim(45, 160)
+ax.set_ylim(45, 230)
 
-ax.set_xlim(-0.1, 5.2)
+ax.set_xlim(-0.1, 5)
 
 PARETO_COLOR = '#F1C40F'
 ax.plot(px, py, linestyle='--', color=PARETO_COLOR,
