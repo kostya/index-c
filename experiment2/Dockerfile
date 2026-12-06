@@ -49,7 +49,7 @@ RUN cd /opt/myc && \
 RUN git clone https://codeberg.org/lsof/antcc && \
     cd antcc && \
     ./configure && \
-    make && \
+    make CFLAGS="-Wall -std=c11 -pedantic -O2 -DNDEBUG" && \
     make install
 
 ARG madc_version=0.106.1
