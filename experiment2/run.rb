@@ -166,6 +166,13 @@ MATRIX = [
     backend: 'GM',
   },
 
+  {
+    name: "fcc",
+    command: ["fcc"],
+    flags: %w[-O0 -O1 -O2 -O3],
+    backend: 'Cranelift',
+  },
+
 ]
 
 MYC_BACKENDS = {

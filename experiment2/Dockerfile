@@ -62,3 +62,19 @@ RUN curl -Lo mucc https://github.com/Dom-Yan/Mucc/releases/latest/download/mucc-
     && chmod +x mucc
 
 ENV PATH="/opt:$PATH"
+
+RUN git clone https://github.com/programs2004/fastcc.git /opt/fastcc
+RUN pacman -S --noconfirm \
+        cmake \
+        ninja \
+        just \
+        rust
+RUN cd /opt/fastcc \
+    && just build release
+ENV PATH="/opt/fastcc/build/x86_64-pc-linux-gnu/stage1/bin:$PATH"
+RUN mkdir -p /usr/lib/x86_64-linux-gnu && \
+    ln -sf /usr/lib/crt1.o /usr/lib/x86_64-linux-gnu/crt1.o && \
+    ln -sf /usr/lib/crti.o /usr/lib/x86_64-linux-gnu/crti.o && \
+    ln -sf /usr/lib/crtn.o /usr/lib/x86_64-linux-gnu/crtn.o && \
+    ln -sf /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so /usr/lib/x86_64-linux-gnu/libgcc_s.so && \
+    ln -sf /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a /usr/lib/x86_64-linux-gnu/libgcc.a

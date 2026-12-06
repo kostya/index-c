@@ -6375,6 +6375,9 @@ typedef struct _RegexMatcherState {
 // NOTE: undef'd later
 #define _REGEX_CHECK_MASK(K, byte) (!!(tokens[K].mask[((uint8_t)byte)>>4] & (1 << ((uint8_t)byte & 0xF))))
 
+#define aux_stats_size 1024
+#define stack_size_max 1024
+
 // Returns match length if text starts with a regex match.
 // Returns -1 if the text doesn't start with a regex match.
 // Returns -2 if the matcher ran out of memory or the regex is too complex.
@@ -6395,12 +6398,6 @@ REMIMU_FUNC_VISIBILITY int64_t regex_match(const RegexToken * tokens, const char
 
 #define IF_VERBOSE(X) { if (verbose) { X } }
 
-#ifdef REGEX_STACK_SMOL
-    const uint16_t stack_size_max = 256;
-#else
-    const uint16_t stack_size_max = 1024;
-#endif
-    const uint16_t aux_stats_size = 1024;
     if (cap_slots > aux_stats_size)
         cap_slots = aux_stats_size;
 

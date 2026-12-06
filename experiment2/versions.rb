@@ -9,8 +9,9 @@ TOOLS = {
   "antcc"  => { command: "antcc --version", url: "https://codeberg.org/lsof/antcc" },
   "madc"   => { command: "madc --version", url: "https://github.com/derekbsnider/madc" },
   "zig-cc"   => { command: "zig version", url: "https://ziglang.org" },
-  "mucc"   => { command: "mucc version", url: "https://github.com/Dom-Yan/Mucc" },
+  "mucc"   => { command: "git -C /opt/mucc rev-parse --short HEAD", url: "https://github.com/Dom-Yan/Mucc" },
   "cppgm"   => { command: "cppgm --version", url: "https://github.com/vishvananda/cppgm" },
+  "fcc"   => { command: "git -C /opt/fastcc rev-parse --short HEAD", url: "https://github.com/programs2004/fastcc" },
 }.freeze
 
 def executable?(name)
