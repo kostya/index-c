@@ -13372,13 +13372,34 @@ static void *thread_func(void *arg) {
 
 static double **matmul_parallel(double **a, double **b, int n,
                                 int num_threads) {
-  pthread_t threads[num_threads];
-  MatmulThreadData thread_data[num_threads];
+  pthread_t *threads = malloc((size_t)num_threads * sizeof(*threads));
+  MatmulThreadData *thread_data =
+      malloc((size_t)num_threads * sizeof(*thread_data));
+
+  if (threads == NULL || thread_data == NULL) {
+    free(threads);
+    free(thread_data);
+    return NULL;
+  }
 
   double **b_t = transpose(b, n);
   double **c = malloc(n * sizeof(double *));
+  if (c == NULL) {
+    free(threads);
+    free(thread_data);
+    free_matrix(b_t, n);
+    return NULL;
+  }
   for (int i = 0; i < n; i++) {
     c[i] = calloc(n, sizeof(double));
+    if (c[i] == NULL) {
+      for (int j = 0; j < i; j++) free(c[j]);
+      free(c);
+      free(threads);
+      free(thread_data);
+      free_matrix(b_t, n);
+      return NULL;
+    }
   }
 
   int rows_per_thread = (n + num_threads - 1) / num_threads;
@@ -13408,6 +13429,9 @@ static double **matmul_parallel(double **a, double **b, int n,
   }
 
   free_matrix(b_t, n);
+  free(threads);
+  free(thread_data);
+
   return c;
 }
 
