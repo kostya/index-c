@@ -121,7 +121,7 @@ The tested processor came out in 2019, but the effect of `-march=native` only st
 * [reproduce script](https://github.com/kostya/index-c/blob/master/experiment/run.rb)
 * [raw data](https://github.com/kostya/index-c/blob/master/experiment/merged.js)
 
-# Experiment2: Compare C compilers on index.c
+# Experiment2: Compare 12 C compilers on index.c
 
 Environment:
 
@@ -129,53 +129,60 @@ Environment:
 - **RAM:** 78 GB DDR4-3200
 - **OS:** Linux arch 7.2.7
 - **Docker:** 29.8.1
+- **Date:** 28.12.2026
 
-* [clang](https://clang.llvm.org): `clang version 23.1.5`
+* [clang](https://clang.llvm.org): `clang version 23.1.7`
 * [gcc](https://gcc.gnu.org): `gcc (GCC) 16.2.1 20260810`
 * [tcc](https://bellard.org/tcc/): `tcc version 0.9.28rc 2026-01-17 makepkg@b39cbc70 (x86_64 Linux)`
 * [cproc](https://github.com/michaelforney/cproc): `d1c53dd`
 * [mycc](https://github.com/kostya/myc): `mycc 0.13.0-a00f054 c11-like compiler (backend: unknown) (https://github.com/kostya/myc)`
-* [antcc](https://codeberg.org/lsof/antcc): `antcc version 0.4.7-4-gcd7c80c`
+* [antcc](https://codeberg.org/lsof/antcc): `antcc version 0.4.9`
 * [madc](https://github.com/derekbsnider/madc): `madc 0.106.1`
 * [zig-cc](https://ziglang.org): `0.17.1`
 * [mucc](https://github.com/Dom-Yan/Mucc): `mucc 1.4.1`
-* [cppgm](https://github.com/vishvananda/cppgm): `cppgm 0.13.1 (host configuration: g++)`
-* [fastcc](https://github.com/programs2004/fastcc): `14b9c95`
+* [cppgm](https://github.com/vishvananda/cppgm): `cppgm 0.13.12 (host configuration: g++)`
+* [fastcc](https://github.com/programs2004/fastcc): `fatal: cannot change to '/opt/fastcc': No such file or directory`
+* [ftlc](https://github.com/rysana-os/ftlc): `ftlc 0.4.28 (x64-linux)`
+* [badc](https://github.com/kromych/badc): `badc 0.6.1 (gcc-compatible, GNU C 4.3.0)`
 
 | Compiler | Backend | Flags | Compile (s) | Run (s) | Status |
 |----------|---------|-------|-------------|---------|--------|
-| gcc | - | -O0 | 0.7485 | 132.9086 | OK |
-| gcc | - | -O1 | 1.885 | 57.3412 | OK |
-| gcc | - | -O2 | 3.645 | 51.9782 | OK |
-| gcc | - | -O3 | 4.7857 | 50.6437 | OK |
-| clang | LLVM | -O0 | 0.3449 | 143.0295 | OK |
-| clang | LLVM | -O1 | 1.701 | 54.4379 | OK |
-| clang | LLVM | -O2 | 2.0879 | 51.4072 | OK |
-| clang | LLVM | -O3 | 2.1349 | 51.0576 | OK |
-| zig-cc | LLVM | -O3 | 2.9943 | 53.6737 | OK |
-| tcc | - | (default) | 0.0209 | 146.8061 | OK |
-| cproc | QBE | (default) | 0.2048 | 89.5975 | OK |
-| antcc | - | -O0 | 0.0701 | 131.0213 | OK |
-| antcc | - | -O3 | 0.0848 | 73.4975 | OK |
-| madc | MIR | -O0 | 0.5909 | 119.7541 | OK |
-| madc | MIR | -O1 | 0.6279 | 104.2412 | OK |
-| madc | MIR | -O2 | 0.703 | 94.5111 | OK |
-| mucc | - | -O0 | 0.1735 | 223.4523 | OK |
-| cppgm | GM | -O0 | 0.1336 | 135.1679 | OK |
-| cppgm | GM | -O1 | 0.3033 | 56.9275 | OK |
-| cppgm | GM | -O2 | 0.3638 | 54.119 | OK |
-| cppgm | GM | -O3 | 0.4109 | 51.2729 | OK |
-| fastcc | Cranelift | -O0 | 0.1984 | 125.4074 | OK |
-| fastcc | Cranelift | -O1 | 1.5341 | 54.3319 | OK |
-| fastcc | Cranelift | -O2 | 1.813 | 53.7777 | OK |
-| fastcc | Cranelift | -O3 | 1.8516 | 52.3502 | OK |
-| mycc | LLVM | (default) | 1.2709 | 60.5925 | OK |
-| mycc | LLVM | --final | 2.5001 | 51.8024 | OK |
-| mycc | C | (default) | 2.3367 | 57.2675 | OK |
-| mycc | C | --final | 3.1101 | 52.6791 | OK |
-| mycc | GM | (default) | 0.6939 | 58.115 | OK |
-| mycc | GM | --final | 0.803 | 52.5518 | OK |
-| mycc | QBE | (default) | 0.6818 | 78.3071 | OK |
+| gcc | - | -O0 | 0.8036 | 132.4801 | OK |
+| gcc | - | -O1 | 1.8889 | 57.0956 | OK |
+| gcc | - | -O2 | 3.6474 | 52.0 | OK |
+| gcc | - | -O3 | 4.7816 | 50.5978 | OK |
+| clang | LLVM | -O0 | 0.2347 | 142.2668 | OK |
+| clang | LLVM | -O1 | 1.1333 | 54.6803 | OK |
+| clang | LLVM | -O2 | 1.4002 | 51.4953 | OK |
+| clang | LLVM | -O3 | 1.432 | 51.3072 | OK |
+| zig-cc | LLVM | -O3 | 2.9819 | 53.5104 | OK |
+| tcc | - | (default) | 0.0206 | 146.8098 | OK |
+| cproc | QBE | (default) | 0.2032 | 89.6769 | OK |
+| antcc | - | -O0 | 0.0684 | 131.8459 | OK |
+| antcc | - | -O3 | 0.0876 | 73.4206 | OK |
+| madc | MIR | -O0 | 0.5982 | 119.6888 | OK |
+| madc | MIR | -O1 | 0.6356 | 104.2962 | OK |
+| madc | MIR | -O2 | 0.7155 | 94.4902 | OK |
+| mucc | - | -O0 | 0.1747 | 223.5693 | OK |
+| cppgm | GM | -O0 | 0.1318 | 137.2123 | OK |
+| cppgm | GM | -O1 | 0.3025 | 56.9059 | OK |
+| cppgm | GM | -O2 | 0.3641 | 54.3119 | OK |
+| cppgm | GM | -O3 | 0.4161 | 51.3352 | OK |
+| ftlc | - | -O0 | 0.0457 | 136.7174 | OK |
+| ftlc | - | -O1 | 0.0819 | 50.6119 | OK |
+| ftlc | - | -O2 | 0.0796 | 50.5162 | OK |
+| ftlc | - | -O3 | 0.078 | 50.637 | OK |
+| badc | - | -O0 | 0.1895 | 135.8877 | OK |
+| badc | - | -O1 | 0.4861 | 64.7479 | OK |
+| badc | - | -O2 | 0.49 | 64.684 | OK |
+| badc | - | -O3 | 0.4882 | 64.6539 | OK |
+| mycc | LLVM | (default) | 0.9526 | 60.9348 | OK |
+| mycc | LLVM | --final | 1.7854 | 52.0191 | OK |
+| mycc | C | (default) | 1.5726 | 57.0888 | OK |
+| mycc | C | --final | 2.1233 | 52.4449 | OK |
+| mycc | GM | (default) | 0.6056 | 57.9125 | OK |
+| mycc | GM | --final | 0.719 | 52.8944 | OK |
+| mycc | QBE | (default) | 0.5905 | 78.4711 | OK |
 
 ![plot](https://raw.githubusercontent.com/kostya/stuff/master/index-c/experiment2_plot1.png)
 

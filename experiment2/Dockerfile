@@ -32,7 +32,7 @@ RUN git clone https://github.com/kostya/myc.git
 
 ENV PATH="/opt/myc:${PATH}"
 
-ARG gm_version="0.13.1"
+ARG gm_version="0.13.12"
 RUN mkdir -p /opt/myc/plugins/cppgm && \
     wget -qO- https://github.com/vishvananda/cppgm/releases/download/v${gm_version}/cppgm-v${gm_version}-linux-x86_64.tar.gz | \
     tar -xz -C /opt/myc/plugins/cppgm --strip-components=1
@@ -63,18 +63,10 @@ RUN curl -Lo mucc https://github.com/Dom-Yan/Mucc/releases/latest/download/mucc-
 
 ENV PATH="/opt:$PATH"
 
-RUN git clone https://github.com/programs2004/fastcc.git /opt/fastcc
-RUN pacman -S --noconfirm \
-        cmake \
-        ninja \
-        just \
-        rust
-RUN cd /opt/fastcc \
-    && just build release
-ENV PATH="/opt/fastcc/build/x86_64-pc-linux-gnu/stage1/bin:$PATH"
-RUN mkdir -p /usr/lib/x86_64-linux-gnu && \
-    ln -sf /usr/lib/crt1.o /usr/lib/x86_64-linux-gnu/crt1.o && \
-    ln -sf /usr/lib/crti.o /usr/lib/x86_64-linux-gnu/crti.o && \
-    ln -sf /usr/lib/crtn.o /usr/lib/x86_64-linux-gnu/crtn.o && \
-    ln -sf /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so /usr/lib/x86_64-linux-gnu/libgcc_s.so && \
-    ln -sf /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a /usr/lib/x86_64-linux-gnu/libgcc.a
+RUN pacman -S --noconfirm cargo
+RUN cargo install badc --features full
+ENV PATH="/root/.cargo/bin:$PATH"
+
+ARG ftlc_version="0.4.28"
+RUN curl -L https://github.com/rysana-os/ftlc/releases/download/${ftlc_version}/ftlc-x64-linux > /usr/local/bin/ftlc \
+    && chmod +x /usr/local/bin/ftlc

@@ -166,11 +166,23 @@ MATRIX = [
     backend: 'GM',
   },
 
+  # {
+  #   name: "fastcc",
+  #   command: ["fcc"],
+  #   flags: %w[-O0 -O1 -O2 -O3],
+  #   backend: 'Cranelift',
+  # },
+
   {
-    name: "fastcc",
-    command: ["fcc"],
-    flags: %w[-O0 -O1 -O2 -O3],
-    backend: 'Cranelift',
+    name: "ftlc",
+    command: ["ftlc"],
+    flags: %w[-O0 -O3],
+  },
+
+  {
+    name: "badc",
+    command: ["badc"],
+    flags: %w[-O0 -O3],
   },
 
 ]
