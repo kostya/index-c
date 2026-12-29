@@ -225,9 +225,9 @@ puts "| Compiler | Backend | Flags | Compile (s) | Compile Mem (MB) | Run (s) | 
 puts "|----------|---------|-------|-------------|------------------|---------|------------------|---------------|-------------|"
 
 results.each do |r|
-  ct = r[:compile_time] ? r[:compile_time].round(4) : ""
+  ct = r[:compile_time] ? r[:compile_time].round(1) : ""
   mem = r[:mem_mb] ? r[:mem_mb] : "-"
-  rt = r[:runtime] ? r[:runtime].round(4) : ""
+  rt = r[:runtime] ? r[:runtime].round(1) : ""
   geomean, mean = calc_ratios(r, base_run)
 
   puts "| #{r[:name]} | #{r[:backend]} | #{r[:flags]} | #{ct} | #{mem} | #{rt} | #{geomean} | #{mean} | #{r[:status]} |"
