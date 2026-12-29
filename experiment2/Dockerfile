@@ -12,8 +12,7 @@ RUN pacman -Syu --noconfirm && \
         ruby \
         tcc \
         zig \
-        vim less mc \
-    && pacman -Scc --noconfirm
+        vim less mc 
 
 ENV CC=clang
 WORKDIR /opt
@@ -64,9 +63,17 @@ RUN curl -Lo mucc https://github.com/Dom-Yan/Mucc/releases/latest/download/mucc-
 ENV PATH="/opt:$PATH"
 
 RUN pacman -S --noconfirm cargo
+ENV CARGO_BUILD_JOBS=6
 RUN cargo install badc --features full
 ENV PATH="/root/.cargo/bin:$PATH"
 
-ARG ftlc_version="0.4.28"
+ARG ftlc_version="0.5.4"
 RUN curl -L https://github.com/rysana-os/ftlc/releases/download/${ftlc_version}/ftlc-x64-linux > /usr/local/bin/ftlc \
     && chmod +x /usr/local/bin/ftlc
+
+RUN git clone https://github.com/rurban/rcc.git \
+    && cd rcc \
+    && make
+ENV PATH="/opt/rcc:$PATH"
+
+RUN pacman -S --noconfirm time

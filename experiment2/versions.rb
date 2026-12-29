@@ -14,6 +14,7 @@ TOOLS = {
   # "fastcc"   => { command: "git -C /opt/fastcc rev-parse --short HEAD", url: "https://github.com/programs2004/fastcc" },
   "ftlc"   => { command: "ftlc --version", url: "https://github.com/rysana-os/ftlc" },
   "badc"   => { command: "badc --version", url: "https://github.com/kromych/badc" },
+  "rcc"   => { command: "rcc --version", url: "https://github.com/rurban/rcc" },
 }.freeze
 
 def executable?(name)
